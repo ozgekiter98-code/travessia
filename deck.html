@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travessia Credit — Pitch Deck 2026</title>
+<style>
+
+/* ─── FONTS ─────────────────────────────────────────── */
+@font-face {
+  font-family: 'DM Sans';
+  src: url('Assets/Fonts/DM_Sans/DMSans-VariableFont_opsz,wght.ttf') format('truetype');
+  font-weight: 100 900; font-style: normal;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('Assets/Fonts/DM_Sans/DMSans-Italic-VariableFont_opsz,wght.ttf') format('truetype');
+  font-weight: 100 900; font-style: italic;
+}
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url('Assets/Fonts/Libre_Baskerville/LibreBaskerville-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900; font-style: normal;
+}
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url('Assets/Fonts/Libre_Baskerville/LibreBaskerville-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900; font-style: italic;
+}
+
+/* ─── TOKENS ─────────────────────────────────────────── */
+:root {
+  --green-900:  #001B12;
+  --cream-100:  #EDEDE5;
+  --lime-400:   #8DC63F;
+  --gold-400:   #D4A843;
+  --black:      #0A0A0A;
+  --white:      #FFFFFF;
+
+  --font-serif: 'Libre Baskerville', Georgia, serif;
+  --font-sans:  'DM Sans', system-ui, sans-serif;
+
+  /* Slide canvas */
+  --W: 1920px;
+  --H: 1080px;
+  --pad-x: 96px;
+  --pad-y: 72px;
+}
+
+/* ─── RESET ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #111;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; }
+
+/* ─── DECK SCAFFOLD ──────────────────────────────────── */
+.deck { display: flex; flex-direction: column; gap: 4px; }
+
+.slide-wrapper {
+  width: 100%;
+  /* height set by JS; 1080 * scale */
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  width: 1920px;
+  height: 1080px;
+  position: absolute;
+  top: 0; left: 0;
+  transform-origin: top left;
+  overflow: hidden;
+}
+
+/* ─── SLIDE THEMES ───────────────────────────────────── */
+.slide--dark  { background: var(--green-900); color: var(--cream-100); }
+.slide--light { background: var(--cream-100); color: var(--green-900); }
+
+/* ─── SHARED ELEMENTS ────────────────────────────────── */
+/* Slide label */
+.s-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  opacity: 0.32;
+}
+
+/* Footer */
+.s-footer {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--pad-x);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.25;
+}
+.slide--light .s-footer {
+  border-top-color: rgba(0,27,18,0.07);
+}
+.s-footer-dot {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* Divider */
+.s-rule {
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.08;
+}
+
+/* Bottom-line accent */
+.s-bottomline {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 32px;
+  border-left: 3px solid var(--lime-400);
+  background: rgba(141,198,63,0.06);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.slide--light .s-bottomline {
+  background: rgba(0,27,18,0.04);
+}
+
+/* Lime accent number */
+.accent-lime   { color: var(--lime-400); }
+.accent-gold   { color: var(--gold-400); }
+.accent-cream  { color: var(--cream-100); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 01 — COVER
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#s01 {
+  display: grid;
+  grid-template-columns: 56% 44%;
+}
+
+.s01-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--pad-y) var(--pad-x) 56px var(--pad-x);
+  position: relative;
+  z-index: 1;
+}
+.s01-logo {
+  height: 44px;
+  object-fit: contain;
+  object-position: left center;
+}
+.s01-body {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.s01-headline {
+  font-family: var(--font-serif);
+  font-size: 76px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--cream-100);
+}
+.s01-services {
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--gold-400);
+  line-height: 1.5;
+  letter-spacing: 0.3px;
+}
+.s01-desc {
+  font-size: 19px;
+  line-height: 1.65;
+  color: rgba(237,237,229,0.52);
+  max-width: 660px;
+}
+.s01-chips {
+  display: flex;
+  gap: 10px;
+}
+.s01-chip {
+  padding: 7px 16px;
+  border: 1px solid rgba(237,237,229,0.12);
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(237,237,229,0.3);
+}
+.s01-right {
+  position: relative;
+  overflow: hidden;
+}
+.s01-right img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.s01-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to right, var(--green-900) 0%, transparent 18%);
+}
+/* cover footer override — light divider on dark */
+#s01 .s-footer { opacity: 0.2; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 02 — MARKET
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#s02 {
+  padding: var(--pad-y) var(--pad-x) 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.s02-top {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-bottom: 48px;
+}
+.s02-headline {
+  font-family: var(--font-serif);
+  font-size: 70px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--green-900);
+}
+.s02-body {
+  font-size: 19px;
+  line-height: 1.65;
+  color: rgba(0,27,18,0.55);
+  max-width: 940px;
+}
+.s02-numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-bottom: 48px;
+  flex: 1;
+}
+.s02-num-card {
+  background: var(--green-900);
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.s02-num-card:first-child {
+  background: linear-gradient(135deg, #012a1c 0%, var(--green-900) 100%);
+}
+.s02-num-card .big-num {
+  font-family: var(--font-serif);
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: -3px;
+  line-height: 1;
+  color: var(--lime-400);
+}
+.s02-num-card:not(:first-child) .big-num {
+  color: var(--cream-100);
+}
+.s02-num-card .num-label {
+  font-size: 15px;
+  color: rgba(237,237,229,0.45);
+  line-height: 1.4;
+  font-weight: 400;
+}
+.s02-bottomline {
+  padding: 22px 36px;
+  border-left: 3px solid var(--lime-400);
+  background: rgba(0,27,18,0.05);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--green-900);
+  line-height: 1.4;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 03 — PROBLEM
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#s03 {
+  padding: var(--pad-y) var(--pad-x) 56px;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 40px;
+}
+.s03-headline {
+  font-family: var(--font-serif);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -2px;
+  color: var(--cream-100);
+  max-width: 1040px;
+}
+.s03-intro {
+  font-size: 19px;
+  line-height: 1.6;
+  color: rgba(237,237,229,0.5);
+  max-width: 900px;
+}
+.s03-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  align-self: stretch;
+}
+.s03-col {
+  display: flex;
+  flex-direction: column;
+}
+.s03-col-header {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 18px 36px;
+  background: rgba(237,237,229,0.06);
+  color: rgba(237,237,229,0.4);
+}
+.s03-col-header.right { color: var(--gold-400); opacity: 0.9; }
+.s03-row {
+  display: flex;
+  align-items: center;
+  padding: 0 36px;
+  height: 60px;
+  font-size: 19px;
+  border-bottom: 1px solid rgba(237,237,229,0.05);
+}
+.s03-col:first-child .s03-row {
+  color: rgba(237,237,229,0.65);
+  background: rgba(237,237,229,0.025);
+}
+.s03-col:last-child .s03-row {
+  color: rgba(237,237,229,0.85);
+  background: rgba(237,237,229,0.04);
+}
+.s03-col:last-child .s03-row::before {
+  content: '×';
+  font-size: 18px;
+  color: var(--gold-400);
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 04 — FRAGMENTATION
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#s04 {
+  padding: var(--pad-y) var(--pad-x) 56px;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: 40px;
+}
+.s04-headline {
+  font-family: var(--font-serif);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -2px;
+  color: var(--green-900);
+  max-width: 1100px;
+}
+.s04-intro {
+  font-size: 19px;
+  color: rgba(0,27,18,0.5);
+  line-height: 1.6;
+  max-width: 960px;
+}
+/* Flow chain */
+.s04-chain {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--green-900);
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0 4px;
+}
+.s04-node {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 12px;
+  text-align: center;
+  position: relative;
+}
+.s04-node::after {
+  content: '→';
+  position: absolute;
+  right: -4px;
+  font-size: 18px;
+  color: rgba(237,237,229,0.2);
+  z-index: 1;
+}
+.s04-node:last-child::after { display: none; }
+.s04-node-num {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--lime-400);
+}
+.s04-node-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(237,237,229,0.7);
+  line-height: 1.3;
+}
+/* Results */
+.s04-results {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+.s04-result {
+  background: rgba(0,27,18,0.05);
+  border-radius: 8px;
+  padding: 20px 20px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(0,27,18,0.6);
+  border-left: 2px solid rgba(0,27,18,0.1);
+}
+.s04-result strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  margin-bottom: 6px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 05 — SOLUTION
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#s05 {
+  padding: var(--pad-y) var(--pad-x) 56px;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  gap: 64px;
+}
+.s05-left {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.s05-headline {
+  font-family: var(--font-serif);
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: var(--cream-100);
+}
+/* Workflow steps */
+.s05-workflow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.s05-step {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 24px;
+  background: rgba(237,237,229,0.04);
+  border-left: 2px solid rgba(237,237,229,0.07);
+  transition: border-color 0.2s;
+}
+.s05-step:first-child { border-left-color: var(--lime-400); }
+.s05-step-num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--lime-400);
+  width: 28px;
+  flex-shrink: 0;
+}
+.s05-step-label {
+  font-size: 18px;
+  font-weight: 500;
+  color: rgba(237,237,229,0.8);
+}
+.s05-step-arrow {
+  margin-left: auto;
+  font-size: 14px;
+  color: rgba(237,237,229,0.2);
+}
+.s05-subtext {
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(237,237,229,0.45);
+}
+.s05-subtext strong {
+  color: rgba(237,237,229,0.85);
+  font-weight: 600;
+}
+/* Right: stack diagram */
+.s05-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-self: center;
+}
+.s05-tier {
+  border-radius: 10px;
+  padding: 22px 28px;
+}
+.s05-tier--top {
+  background: rgba(237,237,229,0.06);
+  border: 1px solid rgba(237,237,229,0.1);
+  text-align: center;
+}
+.s05-tier--mid {
+  background: rgba(141,198,63,0.08);
+  border: 1px solid rgba(141,198,63,0.2);
+}
+.s05-tier--bot {
+  background: rgba(212,168,67,0.08);
+  border: 1px solid rgba(212,168,67,0.2);
+  text-align: center;
+}
+.s05-tier-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.45;
+  margin-bottom: 8px;
+}
+.s05-tier-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--cream-100);
+  margin-bottom: 16px;
+}
+.s05-tier--top .s05-tier-title  { color: rgba(237,237,229,0.7); }
+.s05-tier--bot .s05-tier-title  { color: var(--gold-400); }
+.s05-tier--mid .s05-tier-title  { color: var(--lime-400); }
+.s05-modules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.s05-module {
+  font-size: 13px;
+  color: rgba(237,237,229,0.65);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.s05-module::before {
+  content: '';
+  width: 5px; height: 5px;
+  background: var(--lime-400);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.s05-arrows {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  color: rgba(237,237,229,0.15);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 06 — WEDGE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#s06 {
+  padding: var(--pad-y) var(--pad-x) 56px;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 44px;
+}
+.s06-headline {
+  font-family: var(--font-serif);
+  font-size: 58px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: var(--green-900);
+  max-width: 1280px;
+}
+.s06-desc {
+  font-size: 18px;
+  line-height: 1.65;
+  color: rgba(0,27,18,0.5);
+  max-width: 980px;
+}
+.s06-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-self: stretch;
+}
+.s06-tier {
+  border-radius: 12px;
+  padding: 36px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.s06-tier::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.s06-tier--01 {
+  background: var(--green-900);
+  color: var(--cream-100);
+}
+.s06-tier--01::before { background: var(--lime-400); }
+.s06-tier--02 {
+  background: rgba(0,27,18,0.06);
+  color: var(--green-900);
+  border: 1px solid rgba(0,27,18,0.1);
+}
+.s06-tier--02::before { background: var(--gold-400); }
+.s06-tier--03 {
+  background: rgba(0,27,18,0.03);
+  color: var(--green-900);
+  border: 1px solid rgba(0,27,18,0.06);
+}
+.s06-tier--03::before { background: rgba(0,27,18,0.15); }
+.s06-tier-num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+.s06-tier--01 .s06-tier-num { color: var(--lime-400); opacity: 0.85; }
+.s06-tier-name {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+.s06-tier--01 .s06-tier-name { color: var(--cream-100); }
+.s06-tier--02 .s06-tier-name { color: var(--gold-400); }
+.s06-tier--03 .s06-tier-name { color: rgba(0,27,18,0.55); }
+.s06-tier-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.55;
+}
+.s06-tier--01 .s06-tier-desc { opacity: 0.65; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 07 — OPERATORS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#s07 {
+  padding: var(--pad-y) var(--pad-x) 56px;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+}
+/* world map as faded bg */
+.s07-map-bg {
+  position: absolute;
+  right: -10%;
+  bottom: 40px;
+  width: 75%;
+  opacity: 0.05;
+  pointer-events: none;
+  filter: invert(1);
+}
+.s07-headline {
+  font-family: var(--font-serif);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -2px;
+  color: var(--cream-100);
+  position: relative;
+  z-index: 1;
+}
+.s07-sub {
+  font-size: 19px;
+  color: rgba(237,237,229,0.4);
+  position: relative;
+  z-index: 1;
+}
+.s07-logos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+.s07-logo-card {
+  background: rgba(237,237,229,0.04);
+  border: 1px solid rgba(237,237,229,0.07);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 20px;
+}
+.s07-logo-img {
+  max-height: 48px;
+  max-width: 140px;
+  object-fit: contain;
+  /* invert dark logos to cream on dark bg */
+  filter: brightness(0) invert(1);
+  opacity: 0.75;
+}
+.s07-logo-cap {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: rgba(237,237,229,0.5);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 08 — MARKET SIZE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#s08 {
+  padding: var(--pad-y) var(--pad-x) 56px;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 48px;
+}
+.s08-headline {
+  font-family: var(--font-serif);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  color: var(--cream-100);
+  max-width: 1100px;
+}
+.s08-sub {
+  font-size: 18px;
+  color: rgba(237,237,229,0.4);
+}
+.s08-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+}
+.s08-stat {
+  background: rgba(237,237,229,0.04);
+  border-radius: 10px;
+  padding: 36px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid rgba(237,237,229,0.05);
+}
+.s08-stat:first-child {
+  grid-column: span 1;
+  background: rgba(141,198,63,0.07);
+  border-color: rgba(141,198,63,0.15);
+}
+.s08-stat-num {
+  font-family: var(--font-serif);
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1;
+  color: var(--cream-100);
+}
+.s08-stat:first-child .s08-stat-num { color: var(--lime-400); }
+.s08-stat-label {
+  font-size: 14px;
+  color: rgba(237,237,229,0.4);
+  line-height: 1.45;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 09 — ROADMAP
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#s09 {
+  padding: var(--pad-y) var(--pad-x) 56px;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 40px;
+}
+.s09-headline {
+  font-family: var(--font-serif);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: var(--green-900);
+}
+.s09-sub {
+  font-size: 18px;
+  color: rgba(0,27,18,0.4);
+}
+.s09-phases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-self: stretch;
+}
+.s09-phase {
+  border-radius: 12px;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.s09-phase--1 {
+  background: var(--green-900);
+  color: var(--cream-100);
+}
+.s09-phase--2 {
+  background: rgba(0,27,18,0.07);
+  color: var(--green-900);
+  border: 1px solid rgba(0,27,18,0.1);
+}
+.s09-phase--3 {
+  background: rgba(0,27,18,0.03);
+  color: var(--green-900);
+  border: 1px solid rgba(0,27,18,0.06);
+}
+.s09-phase-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--lime-400);
+}
+.s09-phase--2 .s09-phase-tag { color: var(--gold-400); }
+.s09-phase--3 .s09-phase-tag { opacity: 0.35; }
+.s09-phase-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+.s09-phase--1 .s09-phase-title { color: var(--cream-100); }
+.s09-phase--2 .s09-phase-title, .s09-phase--3 .s09-phase-title { color: var(--green-900); }
+.s09-phase-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.55;
+}
+.s09-phase-targets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(237,237,229,0.08);
+  margin-top: auto;
+}
+.s09-phase--2 .s09-phase-targets,
+.s09-phase--3 .s09-phase-targets { border-top-color: rgba(0,27,18,0.08); }
+.s09-target {
+  font-size: 13px;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.s09-target strong {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--lime-400);
+  letter-spacing: -0.5px;
+}
+.s09-phase--2 .s09-target strong { color: var(--gold-400); }
+.s09-phase--3 .s09-target strong { color: rgba(0,27,18,0.6); }
+.s09-phase--1 .s09-target-desc { color: rgba(237,237,229,0.45); }
+.s09-phase--2 .s09-target-desc,
+.s09-phase--3 .s09-target-desc { color: rgba(0,27,18,0.45); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 10 — EXPANSION
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#s10 {
+  padding: var(--pad-y) var(--pad-x) 56px;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 36px;
+}
+.s10-headline {
+  font-family: var(--font-serif);
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -2px;
+  color: var(--cream-100);
+}
+.s10-sub {
+  font-size: 18px;
+  color: rgba(237,237,229,0.4);
+  max-width: 900px;
+}
+.s10-sectors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-self: stretch;
+}
+.s10-sector {
+  background: rgba(237,237,229,0.04);
+  border: 1px solid rgba(237,237,229,0.07);
+  border-radius: 12px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.s10-sector-num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--lime-400);
+  text-transform: uppercase;
+}
+.s10-sector-name {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--cream-100);
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+.s10-sector-why {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(237,237,229,0.3);
+  margin-top: 4px;
+}
+.s10-sector-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.s10-sector-items li {
+  font-size: 14px;
+  color: rgba(237,237,229,0.55);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.s10-sector-items li::before {
+  content: '—';
+  color: rgba(237,237,229,0.2);
+  flex-shrink: 0;
+}
+.s10-sector-tvl {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(237,237,229,0.07);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(237,237,229,0.35);
+}
+.s10-sector-tvl span {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold-400);
+  letter-spacing: -0.5px;
+  margin-right: 6px;
+}
+.s10-total {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 24px 36px;
+  background: rgba(141,198,63,0.07);
+  border-left: 3px solid var(--lime-400);
+  border-radius: 0 8px 8px 0;
+}
+.s10-total-item { display: flex; flex-direction: column; gap: 4px; }
+.s10-total-num {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--lime-400);
+  letter-spacing: -1px;
+}
+.s10-total-label {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(237,237,229,0.35);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 11 — TEAM
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#s11 {
+  padding: var(--pad-y) var(--pad-x) 56px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 44px;
+}
+.s11-headline {
+  font-family: var(--font-serif);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  color: var(--green-900);
+  max-width: 1100px;
+}
+.s11-founders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-self: stretch;
+}
+.s11-founder {
+  background: var(--green-900);
+  border-radius: 14px;
+  padding: 44px 44px;
+  display: flex;
+  gap: 36px;
+}
+.s11-photo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.s11-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(141,198,63,0.3);
+}
+.s11-photo-name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--cream-100);
+  text-align: center;
+  letter-spacing: -0.3px;
+}
+.s11-photo-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--lime-400);
+  text-align: center;
+}
+.s11-bio-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+.s11-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.s11-bullets li {
+  font-size: 14.5px;
+  color: rgba(237,237,229,0.65);
+  line-height: 1.4;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.s11-bullets li::before {
+  content: '';
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold-400);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 12 — RAISE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#s12 {
+  padding: var(--pad-y) var(--pad-x) 56px;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 48px;
+}
+.s12-headline {
+  font-family: var(--font-serif);
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: var(--cream-100);
+  max-width: 1100px;
+}
+.s12-terms {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  align-self: stretch;
+}
+.s12-term {
+  border: 1px solid rgba(237,237,229,0.08);
+  border-radius: 12px;
+  padding: 44px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.s12-term:first-child {
+  border-color: rgba(141,198,63,0.25);
+  background: rgba(141,198,63,0.05);
+}
+.s12-term-num {
+  font-family: var(--font-serif);
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: -2.5px;
+  line-height: 1;
+  color: var(--cream-100);
+}
+.s12-term:first-child .s12-term-num { color: var(--lime-400); }
+.s12-term-label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(237,237,229,0.3);
+}
+.s12-contact {
+  font-size: 18px;
+  color: rgba(237,237,229,0.45);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.s12-contact a {
+  color: var(--cream-100);
+  text-decoration: none;
+  font-weight: 600;
+}
+.s12-tags {
+  display: flex;
+  gap: 10px;
+}
+.s12-tag {
+  padding: 8px 18px;
+  border: 1px solid rgba(237,237,229,0.1);
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(237,237,229,0.3);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 13 — BACK COVER
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#s13 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+}
+/* Subtle chevron pattern inherited from brand */
+#s13::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('Assets/whole-pattern0.svg');
+  background-size: 50%;
+  opacity: 0.03;
+  pointer-events: none;
+}
+.s13-logo {
+  height: 80px;
+  object-fit: contain;
+  position: relative;
+}
+.s13-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 28px;
+  font-weight: 400;
+  color: rgba(237,237,229,0.4);
+  letter-spacing: -0.5px;
+  text-align: center;
+  position: relative;
+}
+.s13-rule {
+  width: 80px;
+  height: 1px;
+  background: rgba(237,237,229,0.12);
+  position: relative;
+}
+.s13-contact {
+  font-size: 16px;
+  color: rgba(237,237,229,0.3);
+  text-align: center;
+  position: relative;
+  line-height: 1.7;
+}
+.s13-contact span {
+  color: rgba(237,237,229,0.6);
+  font-weight: 500;
+}
+
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+<!-- ──────────────────────────────────────────────────────
+  01 · COVER
+────────────────────────────────────────────────────── -->
+<div class="slide-wrapper">
+<section class="slide slide--dark" id="s01">
+
+  <div class="s01-left">
+    <img class="s01-logo" src="Assets/logos/Logo-Horizontal.svg" alt="Travessia Credit">
+
+    <div class="s01-body">
+      <h1 class="s01-headline">The credit stack<br>for real world trade.</h1>
+      <p class="s01-services">Escrow.&ensp;Insurance.&ensp;Repayments.&ensp;Reporting.&ensp;Settlement.</p>
+      <p class="s01-desc">Travessia is building programmable financial infrastructure for invoice-backed businesses, starting with Brazilian agricredit.</p>
+    </div>
+
+    <div class="s01-chips">
+      <span class="s01-chip">Pitch Deck</span>
+      <span class="s01-chip">2026</span>
+      <span class="s01-chip">Confidential</span>
+    </div>
+  </div>
+
+  <div class="s01-right">
+    <img src="Assets/presentation/01-hero.png" alt="">
+  </div>
+
+  <footer class="s-footer">
+    <span>Travessia Credit</span>
+    <span class="s-footer-dot"></span>
+    <span>Pitch Deck</span>
+    <span class="s-footer-dot"></span>
+    <span>01 / 13</span>
+  </footer>
+
+</section>
+</div>
+
+<!-- ──────────────────────────────────────────────────────
+  02 · MARKET
+────────────────────────────────────────────────────── -->
+<div class="slide-wrapper">
+<section class="slide slide--light" id="s02">
+
+  <div class="s02-top">
+    <div class="s-label">02 — Market</div>
+    <h2 class="s02-headline">Every invoice is<br>a credit market.</h2>
+    <p class="s02-body">Any business that sells before it gets paid has a working-capital problem. Across agriculture, commodities, logistics, energy, healthcare, government receivables, and SME trade — trillions of dollars of invoices and receivables are financed every year through fragmented legacy systems.</p>
+  </div>
+
+  <div class="s02-numbers">
+    <div class="s02-num-card">
+      <div class="big-num">~$4T</div>
+      <div class="num-label">global factoring &amp; receivables finance</div>
+    </div>
+    <div class="s02-num-card">
+      <div class="big-num">~$10T</div>
+      <div class="num-label">global trade finance</div>
+    </div>
+    <div class="s02-num-card">
+      <div class="big-num">~$2.5T</div>
+      <div class="num-label">unmet trade-finance gap</div>
+    </div>
+    <div class="s02-num-card">
+      <div class="big-num">$33T</div>
+      <div class="num-label">global trade flows</div>
+    </div>
+  </div>
+
+  <div class="s02-bottomline">The market is not "RWA." The market is working capital.</div>
+
+  <footer class="s-footer">
+    <span>Travessia Credit</span>
+    <span class="s-footer-dot"></span>
+    <span>Pitch Deck</span>
+    <span class="s-footer-dot"></span>
+    <span>02 / 13</span>
+  </footer>
+
+</section>
+</div>
+
+<!-- ──────────────────────────────────────────────────────
+  03 · PROBLEM
+────────────────────────────────────────────────────── -->
+<div class="slide-wrapper">
+<section class="slide slide--dark" id="s03">
+
+  <div class="s-label" style="position:absolute; top:72px; left:96px;">03 — Problem</div>
+
+  <h2 class="s03-headline" style="margin-top:32px;">Real world trade runs on broken credit infrastructure.</h2>
+
+  <p class="s03-intro">The businesses that move essential goods are fast, repetitive, and cash-flow driven.&ensp;The financial stack around them is slow, fragmented, local, and opaque.</p>
+
+  <div class="s03-table">
+    <div class="s03-col">
+      <div class="s03-col-header">How trade moves</div>
+      <div class="s03-row">Recurring</div>
+      <div class="s03-row">Invoice-driven</div>
+      <div class="s03-row">Settlement-sensitive</div>
+      <div class="s03-row">Margin-sensitive</div>
+      <div class="s03-row">Global</div>
+      <div class="s03-row">High velocity</div>
+    </div>
+    <div class="s03-col">
+      <div class="s03-col-header right">How capital moves</div>
+      <div class="s03-row">Slow approvals</div>
+      <div class="s03-row">Manual underwriting</div>
+      <div class="s03-row">Local banking rails</div>
+      <div class="s03-row">Limited insurance</div>
+      <div class="s03-row">Delayed reporting</div>
+      <div class="s03-row">Fragmented repayment flows</div>
+    </div>
+  </div>
+
+  <div class="s-bottomline" style="position:absolute; bottom:56px; left:96px; right:96px;">
+    The bottleneck is not demand. It is financial infrastructure.
+  </div>
+
+  <footer class="s-footer">
+    <span>Travessia Credit</span>
+    <span class="s-footer-dot"></span>
+    <span>Pitch Deck</span>
+    <span class="s-footer-dot"></span>
+    <span>03 / 13</span>
+  </footer>
+
+</section>
+</div>
+
+<!-- ──────────────────────────────────────────────────────
+  04 · FRAGMENTATION
+────────────────────────────────────────────────────── -->
+<div class="slide-wrapper">
+<section class="slide slide--light" id="s04">
+
+  <div class="s-label">04 — Fragmentation</div>
+
+  <h2 class="s04-headline">One credit transaction.<br>Six disconnected systems.</h2>
+
+  <p class="s04-intro">To finance real world trade today, businesses depend on a patchwork of banks, escrow agents, insurers, administrators, reporting providers, and private lenders. Each layer introduces friction, opacity, cost, and delay.</p>
+
+  <!-- Legacy workflow chain -->
+  <div class="s04-chain">
+    <div class="s04-node">
+      <div class="s04-node-num">01</div>
+      <div class="s04-node-label">Lender</div>
+    </div>
+    <div class="s04-node">
+      <div class="s04-node-num">02</div>
+      <div class="s04-node-label">Bank</div>
+    </div>
+    <div class="s04-node">
+      <div class="s04-node-num">03</div>
+      <div class="s04-node-label">Escrow<br>Agent</div>
+    </div>
+    <div class="s04-node">
+      <div class="s04-node-num">04</div>
+      <div class="s04-node-label">Operator</div>
+    </div>
+    <div class="s04-node">
+      <div class="s04-node-num">05</div>
+      <div class="s04-node-label">Buyer</div>
+    </div>
+    <div class="s04-node">
+      <div class="s04-node-num">06</div>
+      <div class="s04-node-label">Insurer</div>
+    </div>
+    <div class="s04-node">
+      <div class="s04-node-num">07</div>
+      <div class="s04-node-label">Adminis-<br>trator</div>
+    </div>
+    <div class="s04-node">
+      <div class="s04-node-num">08</div>
+      <div class="s04-node-label">Lender<br>Reporting</div>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div class="s04-results">
+    <div class="s04-result"><strong>Result 01</strong>Borrowers wait longer for capital</div>
+    <div class="s04-result"><strong>Result 02</strong>Lenders get less transparency</div>
+    <div class="s04-result"><strong>Result 03</strong>Risk controls live in spreadsheets</div>
+    <div class="s04-result"><strong>Result 04</strong>Repayments are slow to verify</div>
+    <div class="s04-result"><strong>Result 05</strong>Global capital cannot reach local credit demand</div>
+  </div>
+
+  <div class="s02-bottomline" style="font-size:17px; color:var(--green-900);">
+    Real-world credit is massive, but the infrastructure around it is still manually stitched together.
+  </div>
+
+  <footer class="s-footer">
+    <span>Travessia Credit</span>
+    <span class="s-footer-dot"></span>
+    <span>Pitch Deck</span>
+    <span class="s-footer-dot"></span>
+    <span>04 / 13</span>
+  </footer>
+
+</section>
+</div>
+
+<!-- ──────────────────────────────────────────────────────
+  05 · SOLUTION
+────────────────────────────────────────────────────── -->
+<div class="slide-wrapper">
+<section class="slide slide--dark" id="s05">
+
+  <div class="s-label" style="position:absolute; top:72px; left:96px;">05 — Solution</div>
+
+  <div style="display:grid; grid-template-columns:55% 45%; height:100%; padding:72px 96px 56px; gap:64px;">
+
+    <!-- Left -->
+    <div class="s05-left">
+      <h2 class="s05-headline">One programmable stack<br>for real world credit.</h2>
+
+      <p class="s05-subtext">Real-world lending is a repeatable workflow. Legacy markets coordinate it manually across disconnected providers. <strong>Travessia turns it into automated infrastructure.</strong></p>
+
+      <div class="s05-workflow">
+        <div class="s05-step"><span class="s05-step-num">01</span><span class="s05-step-label">Verify</span><span class="s05-step-arrow">→</span></div>
+        <div class="s05-step"><span class="s05-step-num">02</span><span class="s05-step-label">Fund</span><span class="s05-step-arrow">→</span></div>
+        <div class="s05-step"><span class="s05-step-num">03</span><span class="s05-step-label">Control</span><span class="s05-step-arrow">→</span></div>
+        <div class="s05-step"><span class="s05-step-num">04</span><span class="s05-step-label">Monitor</span><span class="s05-step-arrow">→</span></div>
+        <div class="s05-step"><span class="s05-step-num">05</span><span class="s05-step-label">Repay</span><span class="s05-step-arrow">→</span></div>
+        <div class="s05-step"><span class="s05-step-num">06</span><span class="s05-step-label">Report</span><span class="s05-step-arrow">→</span></div>
+        <div class="s05-step"><span class="s05-step-num">07</span><span class="s05-step-label">Settle</span></div>
+      </div>
+    </div>
+
+    <!-- Right: Stack diagram -->
+    <div class="s05-right">
+      <div class="s05-tier s05-tier--top">
+        <div class="s05-tier-label">Capital source</div>
+        <div class="s05-tier-title">Stablecoin Capital</div>
+        <div style="font-size:13px; color:rgba(237,237,229,0.35);">USDC / USDT · Global rails</div>
+      </div>
+
+      <div class="s05-arrows">↓</div>
+
+      <div class="s05-tier s05-tier--mid">
+        <div class="s05-tier-label">Infrastructure</div>
+        <div class="s05-tier-title">Travessia Credit Stack</div>
+        <div class="s05-modules">
+          <div class="s05-module">Verified data</div>
+          <div class="s05-module">Programmable disbursements</div>
+          <div class="s05-module">Capital-use controls</div>
+          <div class="s05-module">Repayment routing</div>
+          <div class="s05-module">Risk monitoring</div>
+          <div class="s05-module">Transparent reporting</div>
+          <div class="s05-module">Automated settlement</div>
+        </div>
+      </div>
+
+      <div class="s05-arrows">↓</div>
+
+      <div class="s05-tier s05-tier--bot">
+        <div class="s05-tier-label">Operators</div>
+        <div class="s05-tier-title">Invoice-Driven Operators</div>
+        <div style="font-size:13px; color:rgba(212,168,67,0.55);">Grain · Fuel · Trade · Infrastructure</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="s-footer">
+    <span>Travessia Credit</span>
+    <span class="s-footer-dot"></span>
+    <span>Pitch Deck</span>
+    <span class="s-footer-dot"></span>
+    <span>05 / 13</span>
+  </footer>
+
+</section>
+</div>
+
+<!-- ──────────────────────────────────────────────────────
+  06 · WEDGE
+────────────────────────────────────────────────────── -->
+<div class="slide-wrapper">
+<section class="slide slide--light" id="s06">
+
+  <div class="s-label">06 — Wedge</div>
+
+  <h2 class="s06-headline">Tauri proves it.&ensp;Brazil scales it.&ensp;Invoice credit globalizes it.</h2>
+
+  <p class="s06-desc">Tauri is Travessia's first success case: a real Brazilian agricredit operator using stablecoin credit to finance short-duration grain trade flows. But Tauri is not the market — it is the first proof point in a broader Brazilian agricredit wedge. Brazilian agricredit is large, essential, credit-constrained, and increasingly verifiable through open finance, electronic invoices, and operator transaction history.</p>
+
+  <div class="s06-tiers">
+
+    <div class="s06-tier s06-tier--01">
+      <div class="s06-tier-num">01 · First success case</div>
+      <div class="s06-tier-name">Tauri</div>
+      <p class="s06-tier-desc">Real Brazilian agricredit operator using stablecoin credit to finance short-duration grain trade flows. Proof of concept at scale.</p>
+    </div>
+
+    <div class="s06-tier s06-tier--02">
+      <div class="s06-tier-num">02 · Scalable wedge</div>
+      <div class="s06-tier-name">Brazilian Agricredit Originators</div>
+      <p class="s06-tier-desc">The same credit engine applied across the full Brazilian grain market — the world's largest agricultural exporter.</p>
+    </div>
+
+    <div class="s06-tier s06-tier--03">
+      <div class="s06-tier-num">03 · Broader market</div>
+      <div class="s06-tier-name">Invoice Credit, Globally</div>
+      <p class="s06-tier-desc">Factoring, receivables finance, trade finance, and invoice-backed working capital. Every business that sells before it gets paid.</p>
+    </div>
+
+  </div>
+
+  <div class="s02-bottomline" style="font-size:18px; color:var(--green-900); margin-top:4px;">
+    Start with Brazilian grain trade. Expand to every business that runs on invoices.
+  </div>
+
+  <footer class="s-footer">
+    <span>Travessia Credit</span>
+    <span class="s-footer-dot"></span>
+    <span>Pitch Deck</span>
+    <span class="s-footer-dot"></span>
+    <span>06 / 13</span>
+  </footer>
+
+</section>
+</div>
+
+<!-- ──────────────────────────────────────────────────────
+  07 · OPERATORS — INDUSTRY SCALE
+────────────────────────────────────────────────────── -->
+<div class="slide-wrapper">
+<section class="slide slide--dark" id="s07">
+
+  <img class="s07-map-bg" src="Assets/presentation/02-world-map.svg" alt="">
+
+  <div class="s-label" style="position:absolute; top:72px; left:96px;">07 — Operators</div>
+
+  <div style="position:absolute; top:72px; left:96px; right:96px; bottom:56px; display:flex; flex-direction:column; gap:32px; padding-top:32px;">
+
+    <h2 class="s07-headline">One credit engine.<br>Many billion-dollar operators.</h2>
+    <p class="s07-sub">The same infrastructure that powers Tauri can serve every major grain, agri, and trade operator.</p>
+
+    <div class="s07-logos">
+      <div class="s07-logo-card">
+        <img class="s07-logo-img" src="Assets/presentation/03-brand-logo-1.png" alt="Operator logo">
+        <div class="s07-logo-cap">$50.6B</div>
+      </div>
+      <div class="s07-logo-card">
+        <img class="s07-logo-img" src="Assets/presentation/04-brand-logo-2.png" alt="Operator logo">
+        <div class="s07-logo-cap">$50.6B</div>
+      </div>
+      <div class="s07-logo-card">
+        <img class="s07-logo-img" src="Assets/presentation/05-brand-logo-3.png" alt="Operator logo">
+        <div class="s07-logo-cap">$38.5B</div>
+      </div>
+      <div class="s07-logo-card">
+        <img class="s07-logo-img" src="Assets/presentation/06-brand-logo-5.png" alt="Operator logo">
+        <div class="s07-logo-cap">$45.5B</div>
+      </div>
+      <div class="s07-logo-card">
+        <img class="s07-logo-img" src="Assets/presentation/07-brand-logo-6.png" alt="Operator logo">
+        <div class="s07-logo-cap">$77.2B</div>
+      </div>
+      <div class="s07-logo-card">
+        <img class="s07-logo-img" src="Assets/presentation/08-brand-logo-7.png" alt="Operator logo">
+        <div class="s07-logo-cap">$10.8B</div>
+      </div>
+      <div class="s07-logo-card">
+        <img class="s07-logo-img" src="Assets/presentation/09-brand-logo-8.png" alt="Operator logo">
+        <div class="s07-logo-cap">$9.2B</div>
+      </div>
+      <div class="s07-logo-card" style="border-style:dashed; border-color:rgba(237,237,229,0.06);">
+        <div style="font-size:13px; color:rgba(237,237,229,0.2); text-align:center; line-height:1.5;">+<br>More operators</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="s-footer">
+    <span>Travessia Credit</span>
+    <span class="s-footer-dot"></span>
+    <span>Pitch Deck</span>
+    <span class="s-footer-dot"></span>
+    <span>07 / 13</span>
+  </footer>
+
+</section>
+</div>
+
+<!-- ──────────────────────────────────────────────────────
+  08 · MARKET SIZE — GRAIN FLOWS
+────────────────────────────────────────────────────── -->
+<div class="slide-wrapper">
+<section class="slide slide--dark" id="s08">
+
+  <div style="position:absolute; top:72px; left:96px; right:96px; bottom:56px; display:flex; flex-direction:column; gap:40px;">
+    <div class="s-label">08 — Market Size</div>
+
+    <h2 class="s08-headline">Stablecoin-denominated returns backed<br>by essential real-world demand.</h2>
+    <p class="s08-sub">This is infrastructure-scale RWA yield — not a cyclical trade.</p>
+
+    <div class="s08-stats">
+      <div class="s08-stat">
+        <div class="s08-stat-num">~$330B</div>
+        <div class="s08-stat-label">global grain &amp; oilseeds trade per year</div>
+      </div>
+      <div class="s08-stat">
+        <div class="s08-stat-num">~2.5B</div>
+        <div class="s08-stat-label">tonnes of global cereal production per year</div>
+      </div>
+      <div class="s08-stat">
+        <div class="s08-stat-num">$152.6B</div>
+        <div class="s08-stat-label">Brazil agribusiness exports per year</div>
+      </div>
+      <div class="s08-stat">
+        <div class="s08-stat-num">3–4%</div>
+        <div class="s08-stat-label">Brazil grain production CAGR</div>
+      </div>
+      <div class="s08-stat">
+        <div class="s08-stat-num">~8B</div>
+        <div class="s08-stat-label">people with daily food demand</div>
+      </div>
+      <div class="s08-stat" style="background:rgba(237,237,229,0.02); display:flex; align-items:flex-end;">
+        <div style="font-size:17px; font-style:italic; color:rgba(237,237,229,0.25); font-family:var(--font-serif); line-height:1.6;">Grain flows underpin the world's food, feed, fuel, and industrial systems. They don't stop.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="s-footer">
+    <span>Travessia Credit</span>
+    <span class="s-footer-dot"></span>
+    <span>Pitch Deck</span>
+    <span class="s-footer-dot"></span>
+    <span>08 / 13</span>
+  </footer>
+
+</section>
+</div>
+
+<!-- ──────────────────────────────────────────────────────
+  09 · ROADMAP
+────────────────────────────────────────────────────── -->
+<div class="slide-wrapper">
+<section class="slide slide--light" id="s09">
+
+  <div style="position:absolute; top:72px; left:96px; right:96px; bottom:56px; display:flex; flex-direction:column; gap:32px;">
+    <div class="s-label">09 — Roadmap</div>
+
+    <h2 class="s09-headline">Travessia Credit:<br>3-Year Execution Roadmap</h2>
+    <p class="s09-sub">From Brazilian grain dominance to scalable real-world credit infrastructure. Capital efficiency compounds first — expansion follows.</p>
+
+    <div class="s09-phases">
+
+      <div class="s09-phase s09-phase--1">
+        <div class="s09-phase-tag">Phase 1 · Year 1</div>
+        <div class="s09-phase-title">Prove the Engine</div>
+        <p class="s09-phase-desc">Lock in repeatable, short-cycle on-chain credit. Replace bank working capital for grain operators. Prove capital velocity and repayment reliability.</p>
+        <div class="s09-phase-targets">
+          <div class="s09-target"><strong>$50M–$75M</strong><span class="s09-target-desc">TVL target</span></div>
+          <div class="s09-target"><strong>3–5</strong><span class="s09-target-desc">operators</span></div>
+          <div class="s09-target"><strong>&lt;25 days</strong><span class="s09-target-desc">capital cycle time</span></div>
+        </div>
+      </div>
+
+      <div class="s09-phase s09-phase--2">
+        <div class="s09-phase-tag">Phase 2 · Year 2</div>
+        <div class="s09-phase-title">Institutional Scale</div>
+        <p class="s09-phase-desc">Standardize operator onboarding. Introduce institutional-grade reporting and controls. Shift TVL growth from campaigns to allocators.</p>
+        <div class="s09-phase-targets">
+          <div class="s09-target"><strong>$200M–$300M</strong><span class="s09-target-desc">TVL target</span></div>
+          <div class="s09-target"><strong>8–15</strong><span class="s09-target-desc">operators</span></div>
+          <div class="s09-target"><strong>&lt;40%</strong><span class="s09-target-desc">single operator concentration</span></div>
+        </div>
+      </div>
+
+      <div class="s09-phase s09-phase--3">
+        <div class="s09-phase-tag">Phase 3 · Year 3</div>
+        <div class="s09-phase-title">Platform Phase</div>
+        <p class="s09-phase-desc">Horizontal expansion of the credit stack across multiple real-world flows. Expand operators and geographies without changing core mechanics.</p>
+        <div class="s09-phase-targets">
+          <div class="s09-target"><strong>$750M–$1.2B</strong><span class="s09-target-desc">TVL target</span></div>
+          <div class="s09-target"><strong>25+</strong><span class="s09-target-desc">operators</span></div>
+          <div class="s09-target"><strong>Brazil → LATAM</strong><span class="s09-target-desc">geography</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="s-footer">
+    <span>Travessia Credit</span>
+    <span class="s-footer-dot"></span>
+    <span>Pitch Deck</span>
+    <span class="s-footer-dot"></span>
+    <span>09 / 13</span>
+  </footer>
+
+</section>
+</div>
+
+<!-- ──────────────────────────────────────────────────────
+  10 · EXPANSION
+────────────────────────────────────────────────────── -->
+<div class="slide-wrapper">
+<section class="slide slide--dark" id="s10">
+
+  <div style="position:absolute; top:72px; left:96px; right:96px; bottom:56px; display:flex; flex-direction:column; gap:32px;">
+    <div class="s-label">10 — Expansion</div>
+
+    <h2 class="s10-headline">Where the Credit Engine Expands Next</h2>
+    <p class="s10-sub">Same capital logic. Much larger markets. After establishing dominance in Brazilian grain, Travessia expands into essential industries with the same structural credit failure: high velocity, predictable cash flows, and chronic bank misalignment.</p>
+
+    <div class="s10-sectors">
+
+      <div class="s10-sector">
+        <div class="s10-sector-num">01</div>
+        <div class="s10-sector-name">Fuel Distribution &amp; Energy Logistics</div>
+        <div class="s10-sector-why">Why it fits</div>
+        <ul class="s10-sector-items">
+          <li>Constant inventory turnover</li>
+          <li>Massive volume, thin margins</li>
+          <li>Continuous working-capital needs</li>
+        </ul>
+        <div class="s10-sector-tvl"><span>$150M–$300M</span>TVL potential</div>
+      </div>
+
+      <div class="s10-sector">
+        <div class="s10-sector-num">02</div>
+        <div class="s10-sector-name">Bulk Commodities &amp; Trade Logistics</div>
+        <div class="s10-sector-why">Why it fits</div>
+        <ul class="s10-sector-items">
+          <li>Large, repeatable shipment cycles</li>
+          <li>Clear physical delivery milestones</li>
+          <li>Capital locked between load → resale</li>
+        </ul>
+        <div class="s10-sector-tvl"><span>$200M–$400M</span>TVL potential</div>
+      </div>
+
+      <div class="s10-sector">
+        <div class="s10-sector-num">03</div>
+        <div class="s10-sector-name">Infrastructure &amp; Expressway Finance</div>
+        <div class="s10-sector-why">Why it fits</div>
+        <ul class="s10-sector-items">
+          <li>Predictable, contracted cash flows</li>
+          <li>Under-financed short-term needs</li>
+          <li>Clear revenue sources (tolls, fees)</li>
+        </ul>
+        <div class="s10-sector-tvl"><span>$300M–$600M</span>TVL potential</div>
+      </div>
+
+    </div>
+
+    <div class="s10-total">
+      <div class="s10-total-item">
+        <div class="s10-total-num">$1B+</div>
+        <div class="s10-total-label">Expanded addressable TVL</div>
+      </div>
+      <div style="width:1px; height:48px; background:rgba(141,198,63,0.2);"></div>
+      <div class="s10-total-item">
+        <div class="s10-total-num">$20M–$65M</div>
+        <div class="s10-total-label">Annual protocol revenue @ 3–5%</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="s-footer">
+    <span>Travessia Credit</span>
+    <span class="s-footer-dot"></span>
+    <span>Pitch Deck</span>
+    <span class="s-footer-dot"></span>
+    <span>10 / 13</span>
+  </footer>
+
+</section>
+</div>
+
+<!-- ──────────────────────────────────────────────────────
+  11 · TEAM
+────────────────────────────────────────────────────── -->
+<div class="slide-wrapper">
+<section class="slide slide--light" id="s11">
+
+  <div style="position:absolute; top:72px; left:96px; right:96px; bottom:56px; display:flex; flex-direction:column; gap:36px;">
+    <div class="s-label">11 — Team</div>
+
+    <h2 class="s11-headline">Built by operators who have already scaled crypto infrastructure.</h2>
+
+    <div class="s11-founders">
+
+      <div class="s11-founder">
+        <div class="s11-photo-col">
+          <img class="s11-photo" src="Assets/presentation/founder-joshua-circle.png" alt="Joshua Betancourt">
+          <div class="s11-photo-name">Joshua Betancourt</div>
+          <div class="s11-photo-title">Co-Founder</div>
+        </div>
+        <div class="s11-bio-col">
+          <ul class="s11-bullets">
+            <li>10+ years in finance &amp; business development</li>
+            <li>ex-CertiK, ex-P2P, ex-BitVault</li>
+            <li>Drove $1.5B+ TVL to P2P in under 12 months</li>
+            <li>Helped spin out BitVault from VaultCraft</li>
+            <li>Raised from tier-one strategic partners</li>
+            <li>Onboarded Bitget as first premier client</li>
+            <li>Took protocol from zero to revenue in under one year</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="s11-founder">
+        <div class="s11-photo-col">
+          <img class="s11-photo" src="Assets/presentation/founder-leon-circle.png" alt="Leon Niesler">
+          <div class="s11-photo-name">Leon Niesler</div>
+          <div class="s11-photo-title">Co-Founder</div>
+        </div>
+        <div class="s11-bio-col">
+          <ul class="s11-bullets">
+            <li>8+ years as a software engineer</li>
+            <li>5+ years building in crypto</li>
+            <li>Participant in the original DAO</li>
+            <li>Core contributor to multiple 0→1 crypto projects</li>
+            <li>Key engineer behind BitVault</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="s-footer">
+    <span>Travessia Credit</span>
+    <span class="s-footer-dot"></span>
+    <span>Pitch Deck</span>
+    <span class="s-footer-dot"></span>
+    <span>11 / 13</span>
+  </footer>
+
+</section>
+</div>
+
+<!-- ──────────────────────────────────────────────────────
+  12 · RAISE
+────────────────────────────────────────────────────── -->
+<div class="slide-wrapper">
+<section class="slide slide--dark" id="s12">
+
+  <div style="position:absolute; top:72px; left:96px; right:96px; bottom:56px; display:flex; flex-direction:column; gap:44px;">
+    <div class="s-label">12 — Raise</div>
+
+    <h2 class="s12-headline">Raising to scale on-chain credit<br>for real-world assets.</h2>
+
+    <div class="s12-terms">
+      <div class="s12-term">
+        <div class="s12-term-num">$2M</div>
+        <div class="s12-term-label">Raising</div>
+      </div>
+      <div class="s12-term">
+        <div class="s12-term-num">$20M</div>
+        <div class="s12-term-label">Valuation</div>
+      </div>
+      <div class="s12-term">
+        <div class="s12-term-num">6 mo</div>
+        <div class="s12-term-label">Cliff</div>
+      </div>
+      <div class="s12-term">
+        <div class="s12-term-num">18 mo</div>
+        <div class="s12-term-label">Linear vesting</div>
+      </div>
+    </div>
+
+    <div class="s12-contact">
+      Interested in backing the next generation of real-world credit infrastructure?
+      <a>@JosueMiguelCredit</a>
+      <span style="opacity:0.3;">/</span>
+      <a>@R3dV3il</a>
+    </div>
+
+    <div class="s12-tags">
+      <span class="s12-tag">Stablecoin-native RWA credit</span>
+      <span class="s12-tag">Uncorrelated yield</span>
+      <span class="s12-tag">Infrastructure-first</span>
+    </div>
+
+  </div>
+
+  <footer class="s-footer">
+    <span>Travessia Credit</span>
+    <span class="s-footer-dot"></span>
+    <span>Pitch Deck</span>
+    <span class="s-footer-dot"></span>
+    <span>12 / 13</span>
+  </footer>
+
+</section>
+</div>
+
+<!-- ──────────────────────────────────────────────────────
+  13 · BACK COVER
+────────────────────────────────────────────────────── -->
+<div class="slide-wrapper">
+<section class="slide slide--dark" id="s13">
+
+  <img class="s13-logo" src="Assets/logos/Logo-Stacked.svg" alt="Travessia Credit">
+  <div class="s13-tagline">The credit stack for real world trade.</div>
+  <div class="s13-rule"></div>
+  <div class="s13-contact">
+    <span>@JosueMiguelCredit</span> &ensp;·&ensp; <span>@R3dV3il</span><br>
+    travessia.credit · 2026 · Confidential
+  </div>
+
+  <footer class="s-footer">
+    <span>Travessia Credit</span>
+    <span class="s-footer-dot"></span>
+    <span>Pitch Deck</span>
+    <span class="s-footer-dot"></span>
+    <span>13 / 13</span>
+  </footer>
+
+</section>
+</div>
+
+</div><!-- /deck -->
+
+<script>
+/* Scale every slide to fill the viewport width */
+function scaleDeck() {
+  const wrappers = document.querySelectorAll('.slide-wrapper');
+  const slides   = document.querySelectorAll('.slide');
+  const scale    = window.innerWidth / 1920;
+  slides.forEach(s => {
+    s.style.transform = `scale(${scale})`;
+  });
+  wrappers.forEach(w => {
+    w.style.height = (1080 * scale) + 'px';
+  });
+}
+scaleDeck();
+window.addEventListener('resize', scaleDeck);
+</script>
+
+</body>
+</html>

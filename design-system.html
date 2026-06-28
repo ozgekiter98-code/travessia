@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travessia Credit — Brand System</title>
+  <style>
+    /* Local fonts — no network dependency */
+    @font-face {
+      font-family: 'DM Sans';
+      src: url('Assets/Fonts/DM_Sans/DMSans-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'DM Sans';
+      src: url('Assets/Fonts/DM_Sans/DMSans-Italic-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: italic;
+    }
+    @font-face {
+      font-family: 'Libre Baskerville';
+      src: url('Assets/Fonts/Libre_Baskerville/LibreBaskerville-VariableFont_wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Libre Baskerville';
+      src: url('Assets/Fonts/Libre_Baskerville/LibreBaskerville-Italic-VariableFont_wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: italic;
+    }
+
+    /* ─────────────────────────────────────────
+       DESIGN TOKENS
+    ───────────────────────────────────────── */
+    :root {
+      /* Primitives */
+      --green-900:  #001B12;
+      --cream-100:  #EDEDE5;
+      --lime-400:   #8DC63F;
+      --gold-400:   #D4A843;
+      --black:      #0A0A0A;
+      --white:      #FFFFFF;
+
+      /* Semantic Color — Light mode */
+      --color-bg-primary:    var(--cream-100);
+      --color-bg-inverse:    var(--green-900);
+      --color-bg-surface:    var(--white);
+      --color-text-primary:  var(--green-900);
+      --color-text-inverse:  var(--white);
+      --color-text-muted:    var(--black);
+      --color-text-accent:   var(--lime-400);
+      --color-text-secondary: var(--gold-400);
+      --color-border:        var(--green-900);
+      --color-border-accent: var(--lime-400);
+      --color-accent:        var(--lime-400);
+      --color-secondary:     var(--gold-400);
+
+      /* Typography */
+      --font-serif: 'Libre Baskerville', Georgia, serif;
+      --font-sans:  'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono:  'SFMono-Regular', 'SF Mono', Consolas, 'Courier New', monospace;
+
+      /* Spacing */
+      --sp-xs:    4px;
+      --sp-sm:    8px;
+      --sp-md-sm: 12px;
+      --sp-md:    16px;
+      --sp-lg:    24px;
+      --sp-xl:    32px;
+      --sp-2xl:   40px;
+      --sp-3xl:   48px;
+      --sp-4xl:   64px;
+      --sp-5xl:   80px;
+      --sp-6xl:   100px;
+      --sp-7xl:   120px;
+
+      /* Radius */
+      --r-sm:   4px;
+      --r-md:   8px;
+      --r-lg:   12px;
+      --r-xl:   20px;
+      --r-full: 9999px;
+    }
+
+    /* ─────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream-100);
+      color: var(--green-900);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    img { display: block; max-width: 100%; }
+
+    /* ─────────────────────────────────────────
+       NAVIGATION
+    ───────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px var(--sp-7xl);
+      background: rgba(0, 27, 18, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(237,237,229,0.07);
+    }
+    .nav-brand {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(237,237,229,0.4);
+    }
+    .nav-links {
+      display: flex;
+      gap: var(--sp-xl);
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(237,237,229,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cream-100); }
+
+    /* ─────────────────────────────────────────
+       SECTION SCAFFOLD
+    ───────────────────────────────────────── */
+    .s {
+      padding: var(--sp-7xl);
+      padding-top: calc(var(--sp-7xl) + 72px);
+    }
+    .s--dark {
+      background: var(--green-900);
+      color: var(--cream-100);
+    }
+    .s--light {
+      background: var(--cream-100);
+      color: var(--green-900);
+    }
+    .s-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.35;
+      margin-bottom: var(--sp-lg);
+    }
+    .s-title {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: clamp(40px, 5vw, 56px);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: var(--sp-4xl);
+    }
+    .hr {
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.07;
+      margin: var(--sp-4xl) 0;
+    }
+
+    /* ─────────────────────────────────────────
+       01 · HERO
+    ───────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: #274c38;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-7xl);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url('Assets/whole-pattern0.png');
+      background-size: cover;
+      background-position: center;
+      -webkit-mask-image: radial-gradient(ellipse 88% 88% at 72% 28%, white 0%, white 35%, transparent 100%);
+      mask-image: radial-gradient(ellipse 88% 88% at 72% 28%, white 0%, white 35%, transparent 100%);
+    }
+    .hero-body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-3xl);
+      max-width: 840px;
+      text-align: center;
+    }
+    .hero-logo {
+      width: min(480px, 76vw);
+      object-fit: contain;
+    }
+    .hero-tagline {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: clamp(16px, 2vw, 21px);
+      font-weight: 400;
+      color: rgba(237,237,229,0.45);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+    .hero-chips {
+      display: flex;
+      gap: var(--sp-sm);
+    }
+    .hero-chip {
+      padding: var(--sp-xs) var(--sp-md);
+      border: 1px solid rgba(237,237,229,0.12);
+      border-radius: var(--r-full);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(237,237,229,0.3);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: var(--sp-3xl);
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-sm);
+      color: rgba(237,237,229,.2);
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 44px;
+      background: rgba(237,237,229,0.15);
+    }
+    .hero-scroll-label {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    /* ─────────────────────────────────────────
+       02 · COLORS
+    ───────────────────────────────────────── */
+    .color-primitives {
+      display: grid;
+      grid-template-columns: 2fr 2fr 1fr 1fr 1fr 1fr;
+      gap: var(--sp-lg);
+      margin-bottom: var(--sp-4xl);
+    }
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-md);
+    }
+    .swatch__block {
+      width: 100%;
+      aspect-ratio: 1 / 0.85;
+      border-radius: var(--r-lg);
+    }
+    .swatch__name  { font-size: 14px; font-weight: 500; }
+    .swatch__hex   { font-size: 12px; opacity: 0.45; font-family: 'SFMono-Regular', Consolas, monospace; }
+    .swatch__var   { font-size: 11px; opacity: 0.3;  font-family: 'SFMono-Regular', Consolas, monospace; letter-spacing: .3px; }
+
+    .sub-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      opacity: 0.35;
+      margin-bottom: var(--sp-xl);
+    }
+    .semantic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-sm);
+    }
+    .sem-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px var(--sp-lg);
+      background: rgba(0,27,18,0.04);
+      border-radius: var(--r-md);
+      gap: var(--sp-lg);
+    }
+    .sem-row__name {
+      font-size: 12px;
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      opacity: 0.6;
+      flex: 1;
+    }
+    .sem-dots {
+      display: flex;
+      gap: var(--sp-sm);
+      align-items: center;
+    }
+    .sem-dot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .sem-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+    }
+    .sem-mode {
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.3;
+    }
+
+    /* ─────────────────────────────────────────
+       03 · TYPOGRAPHY
+    ───────────────────────────────────────── */
+    .specimen {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(36px, 6.5vw, 88px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -2.5px;
+      color: var(--cream-100);
+      margin-bottom: var(--sp-4xl);
+    }
+    .families {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-xl);
+      margin-bottom: var(--sp-4xl);
+    }
+    .family-card {
+      padding: var(--sp-xl) var(--sp-xl) var(--sp-xl);
+      border: 1px solid rgba(237,237,229,0.07);
+      border-radius: var(--r-lg);
+    }
+    .family-card__role {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.3;
+      margin-bottom: var(--sp-lg);
+    }
+    .family-card__name {
+      font-size: 36px;
+      font-weight: 400;
+      margin-bottom: var(--sp-md);
+      line-height: 1.1;
+    }
+    .family-card__name--serif { font-family: 'Libre Baskerville', serif; }
+    .family-card__name--sans  { font-family: 'DM Sans', sans-serif; }
+    .family-card__desc {
+      font-size: 13px;
+      opacity: 0.4;
+      line-height: 1.65;
+    }
+    .type-scale { display: flex; flex-direction: column; }
+    .ts-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      align-items: baseline;
+      gap: var(--sp-xl);
+      padding: var(--sp-lg) 0;
+      border-bottom: 1px solid rgba(237,237,229,0.06);
+    }
+    .ts-meta { display: flex; flex-direction: column; gap: 5px; }
+    .ts-name {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.35;
+    }
+    .ts-spec {
+      font-size: 10.5px;
+      opacity: 0.25;
+      font-family: 'SFMono-Regular', Consolas, monospace;
+    }
+    .ts-sample { line-height: 1.2; }
+
+    /* ─────────────────────────────────────────
+       04 · COMPONENTS
+    ───────────────────────────────────────── */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-xl);
+    }
+    .comp-card {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      border: 1px solid rgba(0,27,18,0.06);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .comp-stage {
+      background: #F0F0E9;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-3xl) var(--sp-xl);
+      flex: 1;
+    }
+    .comp-stage--col { flex-direction: column; gap: var(--sp-md); }
+    .comp-info {
+      padding: var(--sp-lg) var(--sp-xl);
+      border-top: 1px solid rgba(0,27,18,0.05);
+    }
+    .comp-name {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.4;
+      margin-bottom: var(--sp-md);
+    }
+    .token-rows { display: flex; flex-direction: column; gap: 7px; }
+    .token-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: var(--sp-sm);
+      font-size: 12px;
+    }
+    .tok-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--lime-400);
+      flex-shrink: 0;
+    }
+    .tok-key {
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      opacity: 0.55;
+    }
+    .tok-val {
+      font-size: 11px;
+      opacity: 0.3;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Live: Button */
+    .ui-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-sm);
+      background: var(--green-900);
+      color: var(--cream-100);
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: var(--sp-md) var(--sp-xl);
+      border-radius: var(--r-md);
+      white-space: nowrap;
+    }
+    /* Live: Card */
+    .ui-card {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      padding: var(--sp-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-md);
+      border: 1px solid rgba(0,27,18,0.08);
+      width: 100%;
+      max-width: 240px;
+    }
+    .ui-card-icon {
+      width: 36px; height: 36px;
+      background: rgba(0,27,18,0.07);
+      border-radius: var(--r-sm);
+    }
+    .ui-card-title { font-size: 14px; font-weight: 500; line-height: 1.3; }
+    .ui-card-body  { font-size: 12.5px; opacity: 0.45; line-height: 1.55; }
+    .ui-card-link  { font-size: 12.5px; font-weight: 500; display: flex; align-items: center; gap: 4px; }
+    /* Live: Badges */
+    .ui-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--sp-xs) var(--sp-md-sm);
+      border-radius: var(--r-full);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .ui-badge--solid   { background: var(--green-900); color: var(--cream-100); }
+    .ui-badge--outline { border: 1.5px solid var(--green-900); color: var(--green-900); }
+    .ui-badge--accent  { background: var(--lime-400); color: var(--green-900); }
+
+    /* ─────────────────────────────────────────
+       05 · SPACING
+    ───────────────────────────────────────── */
+    .sp-list { display: flex; flex-direction: column; }
+    .sp-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 220px;
+      align-items: center;
+      gap: var(--sp-xl);
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(237,237,229,0.06);
+    }
+    .sp-meta { display: flex; flex-direction: column; gap: 4px; }
+    .sp-token {
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      font-size: 12px;
+      opacity: 0.65;
+    }
+    .sp-val { font-size: 11px; opacity: 0.3; }
+    .sp-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(237,237,229,0.08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .sp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--lime-400), rgba(141,198,63,0.4));
+      border-radius: 3px;
+    }
+    .sp-use { font-size: 12px; opacity: 0.3; text-align: right; line-height: 1.5; }
+
+    /* ─────────────────────────────────────────
+       06 · RADIUS
+    ───────────────────────────────────────── */
+    .radius-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--sp-xl);
+    }
+    .radius-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-xl);
+    }
+    .radius-shape {
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--green-900);
+      max-width: 160px;
+    }
+    .radius-meta { display: flex; flex-direction: column; gap: 6px; }
+    .radius-token {
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+    .radius-val  { font-size: 12px; opacity: 0.35; }
+    .radius-use  { font-size: 12px; opacity: 0.3; line-height: 1.55; max-width: 160px; }
+
+    /* ─────────────────────────────────────────
+       07 · LOGO
+    ───────────────────────────────────────── */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-xl);
+    }
+    .logo-variant { display: flex; flex-direction: column; gap: var(--sp-md); }
+    .logo-img-wrap {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      line-height: 0;
+    }
+    .logo-img { width: 100%; }
+    .logo-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(237,237,229,0.35);
+    }
+
+    /* ─────────────────────────────────────────
+       08 · ICONS
+    ───────────────────────────────────────── */
+    .icon-note {
+      font-size: 13px;
+      opacity: 0.35;
+      margin-bottom: var(--sp-4xl);
+    }
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--sp-lg);
+    }
+    .icon-cell { display: flex; flex-direction: column; align-items: center; gap: var(--sp-md); }
+    .icon-wrap {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: var(--r-lg);
+      border: 1px solid rgba(0,27,18,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18%;
+      box-sizing: border-box;
+      background: rgba(0,27,18,0.025);
+    }
+    .icon-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      /* Converts black SVG paths to --green-900 (#001B12) */
+      filter: brightness(0) saturate(100%) invert(9%) sepia(55%) saturate(4800%) hue-rotate(124deg) brightness(93%);
+    }
+    .icon-name  { font-size: 11.5px; text-align: center; opacity: 0.45; line-height: 1.4; font-family: var(--font-mono); letter-spacing: 0.3px; }
+
+    /* ─────────────────────────────────────────
+       09 · ART DIRECTION
+    ───────────────────────────────────────── */
+    .pattern-demo {
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      margin-bottom: var(--sp-4xl);
+      position: relative;
+    }
+    .pattern-svg { display: block; width: 100%; background: var(--green-900); }
+    .pattern-caption {
+      padding: var(--sp-lg) var(--sp-xl);
+      background: rgba(237,237,229,0.04);
+      border-top: 1px solid rgba(237,237,229,0.07);
+      font-size: 12.5px;
+      opacity: 0.4;
+      line-height: 1.65;
+      font-family: var(--font-mono);
+    }
+    .two-motions {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: var(--sp-xl);
+      align-items: center;
+      margin-bottom: var(--sp-4xl);
+    }
+    .motion-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-md);
+    }
+    .motion-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      opacity: 0.4;
+    }
+    .motion-swatch {
+      height: 4px;
+      border-radius: 2px;
+      width: 100%;
+    }
+    .motion-text { font-size: 13.5px; opacity: 0.5; line-height: 1.65; }
+    .motion-crosspoint {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(237,237,229,0.08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .voltage-demo {
+      padding: var(--sp-xl) var(--sp-2xl);
+      border: 1px solid rgba(237,237,229,0.06);
+      border-radius: var(--r-xl);
+      border-left: 3px solid var(--lime-400);
+    }
+    .voltage-text { font-size: 15px; opacity: 0.6; line-height: 1.7; }
+
+    /* ─────────────────────────────────────────
+       10 · PHONES PLACEHOLDER
+    ───────────────────────────────────────── */
+    .phones-wrap {
+      border: 2px dashed rgba(0,27,18,0.1);
+      border-radius: var(--r-xl);
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-md);
+      color: rgba(0,27,18,0.2);
+    }
+    .phones-icon  { font-size: 40px; }
+    .phones-label { font-size: 13px; letter-spacing: 0.5px; }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    footer {
+      background: var(--green-900);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--sp-3xl) var(--sp-7xl);
+    }
+    .footer-name {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(237,237,229,0.5);
+    }
+    .footer-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-size: 11px;
+      color: rgba(237,237,229,0.25);
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────── -->
+<nav>
+  <span class="nav-brand">Travessia Credit — Brand System</span>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#typography">Type</a></li>
+    <li><a href="#components">Components</a></li>
+    <li><a href="#spacing">Spacing</a></li>
+    <li><a href="#logo">Logo</a></li>
+    <li><a href="#icons">Icons</a></li>
+    <li><a href="#art-direction">Art Direction</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-body">
+    <img class="hero-logo" src="Assets/logos/logo-horizontal.svg" alt="Travessia Credit">
+    <p class="hero-tagline">On-chain credit infrastructure for Brazilian commodity and grain financing.</p>
+    <div class="hero-chips">
+      <span class="hero-chip">Brand System</span>
+      <span class="hero-chip">v1.0 · 2026</span>
+      <span class="hero-chip">Confidential</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span class="hero-scroll-label">Scroll</span>
+  </div>
+</section>
+
+<!-- ── 01 · COLORS ──────────────────────────────────── -->
+<section id="colors" class="s s--light">
+  <div class="s-tag">01 — Color</div>
+  <div class="s-title">The palette.</div>
+
+  <div class="color-primitives">
+
+    <div class="swatch">
+      <div class="swatch__block" style="background:#001B12; aspect-ratio: 1 / 1.3;"></div>
+      <div class="swatch__name">Forest Green</div>
+      <div class="swatch__hex">#001B12</div>
+      <div class="swatch__var">--green-900</div>
+    </div>
+
+    <div class="swatch">
+      <div class="swatch__block" style="background:#EDEDE5; border:1px solid rgba(0,27,18,0.1); aspect-ratio: 1 / 1.3;"></div>
+      <div class="swatch__name">Cream</div>
+      <div class="swatch__hex">#EDEDE5</div>
+      <div class="swatch__var">--cream-100</div>
+    </div>
+
+    <div class="swatch">
+      <div class="swatch__block" style="background:#8DC63F;"></div>
+      <div class="swatch__name">Lime</div>
+      <div class="swatch__hex">#8DC63F</div>
+      <div class="swatch__var">--lime-400</div>
+    </div>
+
+    <div class="swatch">
+      <div class="swatch__block" style="background:#D4A843;"></div>
+      <div class="swatch__name">Gold</div>
+      <div class="swatch__hex">#D4A843</div>
+      <div class="swatch__var">--gold-400</div>
+    </div>
+
+    <div class="swatch">
+      <div class="swatch__block" style="background:#0A0A0A;"></div>
+      <div class="swatch__name">Black</div>
+      <div class="swatch__hex">#0A0A0A</div>
+      <div class="swatch__var">--black</div>
+    </div>
+
+    <div class="swatch">
+      <div class="swatch__block" style="background:#FFFFFF; border:1px solid rgba(0,27,18,0.1);"></div>
+      <div class="swatch__name">White</div>
+      <div class="swatch__hex">#FFFFFF</div>
+      <div class="swatch__var">--white</div>
+    </div>
+
+  </div>
+
+  <div class="hr"></div>
+  <div class="sub-label">Semantic Tokens</div>
+
+  <div class="semantic-grid">
+
+    <div class="sem-row">
+      <span class="sem-row__name">--color-bg-primary</span>
+      <div class="sem-dots">
+        <div class="sem-dot-wrap">
+          <div class="sem-dot" style="background:#EDEDE5; border:1px solid rgba(0,27,18,0.12);"></div>
+          <span class="sem-mode">Light</span>
+        </div>
+        <div class="sem-dot-wrap">
+          <div class="sem-dot" style="background:#001B12;"></div>
+          <span class="sem-mode">Dark</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sem-row">
+      <span class="sem-row__name">--color-bg-inverse</span>
+      <div class="sem-dots">
+        <div class="sem-dot-wrap">
+          <div class="sem-dot" style="background:#001B12;"></div>
+          <span class="sem-mode">Light</span>
+        </div>
+        <div class="sem-dot-wrap">
+          <div class="sem-dot" style="background:#EDEDE5; border:1px solid rgba(0,27,18,0.12);"></div>
+          <span class="sem-mode">Dark</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sem-row">
+      <span class="sem-row__name">--color-text-primary</span>
+      <div class="sem-dots">
+        <div class="sem-dot-wrap">
+          <div class="sem-dot" style="background:#001B12;"></div>
+          <span class="sem-mode">Light</span>
+        </div>
+        <div class="sem-dot-wrap">
+          <div class="sem-dot" style="background:#FFFFFF; border:1px solid rgba(0,27,18,0.12);"></div>
+          <span class="sem-mode">Dark</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sem-row">
+      <span class="sem-row__name">--color-text-muted</span>
+      <div class="sem-dots">
+        <div class="sem-dot-wrap">
+          <div class="sem-dot" style="background:#0A0A0A;"></div>
+          <span class="sem-mode">Light</span>
+        </div>
+        <div class="sem-dot-wrap">
+          <div class="sem-dot" style="background:#EDEDE5; border:1px solid rgba(0,27,18,0.12);"></div>
+          <span class="sem-mode">Dark</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sem-row">
+      <span class="sem-row__name">--color-text-accent</span>
+      <div class="sem-dots">
+        <div class="sem-dot-wrap">
+          <div class="sem-dot" style="background:#8DC63F;"></div>
+          <span class="sem-mode">Both</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sem-row">
+      <span class="sem-row__name">--color-accent</span>
+      <div class="sem-dots">
+        <div class="sem-dot-wrap">
+          <div class="sem-dot" style="background:#8DC63F;"></div>
+          <span class="sem-mode">Both</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sem-row">
+      <span class="sem-row__name">--color-secondary</span>
+      <div class="sem-dots">
+        <div class="sem-dot-wrap">
+          <div class="sem-dot" style="background:#D4A843;"></div>
+          <span class="sem-mode">Both</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sem-row">
+      <span class="sem-row__name">--color-border</span>
+      <div class="sem-dots">
+        <div class="sem-dot-wrap">
+          <div class="sem-dot" style="background:#001B12;"></div>
+          <span class="sem-mode">Light</span>
+        </div>
+        <div class="sem-dot-wrap">
+          <div class="sem-dot" style="background:#EDEDE5; border:1px solid rgba(0,27,18,0.12);"></div>
+          <span class="sem-mode">Dark</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sem-row">
+      <span class="sem-row__name">--color-border-accent</span>
+      <div class="sem-dots">
+        <div class="sem-dot-wrap">
+          <div class="sem-dot" style="background:#8DC63F;"></div>
+          <span class="sem-mode">Both</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 02 · TYPOGRAPHY ──────────────────────────────── -->
+<section id="typography" class="s s--dark">
+  <div class="s-tag">02 — Typography</div>
+
+  <p class="specimen">Funding the harvest,<br>chain by chain.</p>
+
+  <div class="families">
+    <div class="family-card">
+      <div class="family-card__role">Display · Editorial</div>
+      <div class="family-card__name family-card__name--serif">Libre Baskerville</div>
+      <div class="family-card__desc">Reserved for headlines, hero text, and editorial moments. Conveys the gravitas of agricultural heritage and the weight of financial trust.</div>
+    </div>
+    <div class="family-card">
+      <div class="family-card__role">Body · Interface</div>
+      <div class="family-card__name family-card__name--sans">DM Sans</div>
+      <div class="family-card__desc">All body copy, labels, and interface elements. Clear, legible, and modern — the clarity of on-chain infrastructure made human.</div>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="type-scale">
+
+    <div class="ts-row">
+      <div class="ts-meta">
+        <span class="ts-name">Display / Hero</span>
+        <span class="ts-spec">Libre Baskerville · 88px · -3px</span>
+      </div>
+      <span class="ts-sample" style="font-family:'Libre Baskerville',serif; font-size:clamp(32px,6vw,80px); font-weight:400; letter-spacing:-3px; line-height:1.05; color:var(--cream-100);">Aa</span>
+    </div>
+
+    <div class="ts-row">
+      <div class="ts-meta">
+        <span class="ts-name">Display / 1</span>
+        <span class="ts-spec">Libre Baskerville · 72px · -2px</span>
+      </div>
+      <span class="ts-sample" style="font-family:'Libre Baskerville',serif; font-size:clamp(24px,4.5vw,60px); font-weight:400; letter-spacing:-2px; line-height:1.1; color:var(--cream-100); opacity:.9;">Commodity Credit</span>
+    </div>
+
+    <div class="ts-row">
+      <div class="ts-meta">
+        <span class="ts-name">Display / 2</span>
+        <span class="ts-spec">Libre Baskerville · 64px · -2px</span>
+      </div>
+      <span class="ts-sample" style="font-family:'Libre Baskerville',serif; font-size:clamp(20px,4vw,52px); font-weight:400; letter-spacing:-2px; line-height:1.15; color:var(--cream-100); opacity:.85;">On-chain Finance</span>
+    </div>
+
+    <div class="ts-row">
+      <div class="ts-meta">
+        <span class="ts-name">Display / Number</span>
+        <span class="ts-spec">Libre Baskerville Bold · 72px · -2px</span>
+      </div>
+      <span class="ts-sample" style="font-family:'Libre Baskerville',serif; font-size:clamp(22px,4vw,56px); font-weight:700; letter-spacing:-2px; line-height:1; color:var(--cream-100); opacity:.9;">R$ 4.8B</span>
+    </div>
+
+    <div class="ts-row">
+      <div class="ts-meta">
+        <span class="ts-name">Body / XL</span>
+        <span class="ts-spec">DM Sans Regular · 32px</span>
+      </div>
+      <span class="ts-sample" style="font-size:clamp(18px,2.4vw,28px); font-weight:400; line-height:1.4; color:rgba(237,237,229,.7);">Access credit backed by Brazilian commodities.</span>
+    </div>
+
+    <div class="ts-row">
+      <div class="ts-meta">
+        <span class="ts-name">Body / S</span>
+        <span class="ts-spec">DM Sans Regular · 20px</span>
+      </div>
+      <span class="ts-sample" style="font-size:clamp(14px,1.5vw,18px); font-weight:400; line-height:1.55; color:rgba(237,237,229,.55);">Transparent, fast, and fully traceable financing for grain producers and agribusiness across Brazil.</span>
+    </div>
+
+    <div class="ts-row">
+      <div class="ts-meta">
+        <span class="ts-name">Label / S</span>
+        <span class="ts-spec">DM Sans Medium · 12px · +1.5px</span>
+      </div>
+      <span class="ts-sample" style="font-size:12px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; color:rgba(237,237,229,.4);">Commodity Credit Infrastructure</span>
+    </div>
+
+    <div class="ts-row">
+      <div class="ts-meta">
+        <span class="ts-name">UI / Button</span>
+        <span class="ts-spec">DM Sans SemiBold · 16px · +0.5px</span>
+      </div>
+      <span class="ts-sample" style="font-size:16px; font-weight:600; letter-spacing:0.5px; color:rgba(237,237,229,.8);">Apply for Credit →</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 03 · COMPONENTS ──────────────────────────────── -->
+<section id="components" class="s s--light">
+  <div class="s-tag">03 — Components</div>
+  <div class="s-title">Tokens in context.</div>
+
+  <div class="comp-grid">
+
+    <!-- Button -->
+    <div class="comp-card">
+      <div class="comp-stage">
+        <button class="ui-btn">Apply for Credit →</button>
+      </div>
+      <div class="comp-info">
+        <div class="comp-name">Button — Primary</div>
+        <div class="token-rows">
+          <div class="token-row">
+            <div class="tok-dot"></div>
+            <span class="tok-key">padding-y</span>
+            <span class="tok-val">--sp-md · 16px</span>
+          </div>
+          <div class="token-row">
+            <div class="tok-dot"></div>
+            <span class="tok-key">padding-x</span>
+            <span class="tok-val">--sp-xl · 32px</span>
+          </div>
+          <div class="token-row">
+            <div class="tok-dot"></div>
+            <span class="tok-key">border-radius</span>
+            <span class="tok-val">--r-md · 8px</span>
+          </div>
+          <div class="token-row">
+            <div class="tok-dot"></div>
+            <span class="tok-key">background</span>
+            <span class="tok-val">--color-bg-inverse</span>
+          </div>
+          <div class="token-row">
+            <div class="tok-dot"></div>
+            <span class="tok-key">font</span>
+            <span class="tok-val">DM Sans SemiBold 16</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="comp-card">
+      <div class="comp-stage">
+        <div class="ui-card">
+          <div class="ui-card-icon"></div>
+          <div class="ui-card-title">Commodity-backed Credit</div>
+          <div class="ui-card-body">Financing secured by grain and livestock, verified on-chain.</div>
+          <div class="ui-card-link">Learn more <span>→</span></div>
+        </div>
+      </div>
+      <div class="comp-info">
+        <div class="comp-name">Card</div>
+        <div class="token-rows">
+          <div class="token-row">
+            <div class="tok-dot"></div>
+            <span class="tok-key">padding</span>
+            <span class="tok-val">--sp-lg · 24px</span>
+          </div>
+          <div class="token-row">
+            <div class="tok-dot"></div>
+            <span class="tok-key">gap</span>
+            <span class="tok-val">--sp-md · 16px</span>
+          </div>
+          <div class="token-row">
+            <div class="tok-dot"></div>
+            <span class="tok-key">border-radius</span>
+            <span class="tok-val">--r-lg · 12px</span>
+          </div>
+          <div class="token-row">
+            <div class="tok-dot"></div>
+            <span class="tok-key">icon-radius</span>
+            <span class="tok-val">--r-sm · 4px</span>
+          </div>
+          <div class="token-row">
+            <div class="tok-dot"></div>
+            <span class="tok-key">background</span>
+            <span class="tok-val">--color-bg-surface</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Badges -->
+    <div class="comp-card">
+      <div class="comp-stage comp-stage--col">
+        <span class="ui-badge ui-badge--solid">Commodity Finance</span>
+        <span class="ui-badge ui-badge--outline">On-Chain</span>
+        <span class="ui-badge ui-badge--accent">Active</span>
+      </div>
+      <div class="comp-info">
+        <div class="comp-name">Badge / Tag</div>
+        <div class="token-rows">
+          <div class="token-row">
+            <div class="tok-dot"></div>
+            <span class="tok-key">padding-y</span>
+            <span class="tok-val">--sp-xs · 4px</span>
+          </div>
+          <div class="token-row">
+            <div class="tok-dot"></div>
+            <span class="tok-key">padding-x</span>
+            <span class="tok-val">--sp-md-sm · 12px</span>
+          </div>
+          <div class="token-row">
+            <div class="tok-dot"></div>
+            <span class="tok-key">border-radius</span>
+            <span class="tok-val">--r-full · 9999px</span>
+          </div>
+          <div class="token-row">
+            <div class="tok-dot"></div>
+            <span class="tok-key">font</span>
+            <span class="tok-val">DM Sans Medium 11 · +1.5px</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 04 · SPACING ─────────────────────────────────── -->
+<section id="spacing" class="s s--dark">
+  <div class="s-tag">04 — Spacing</div>
+  <div class="s-title" style="color:var(--cream-100);">How we breathe.</div>
+
+  <div class="sp-list">
+
+    <div class="sp-row">
+      <div class="sp-meta"><span class="sp-token">--sp-xs</span><span class="sp-val">4px</span></div>
+      <div class="sp-track"><div class="sp-fill" style="width:3.3%"></div></div>
+      <div class="sp-use">Icon–text gap, tight pairs</div>
+    </div>
+
+    <div class="sp-row">
+      <div class="sp-meta"><span class="sp-token">--sp-sm</span><span class="sp-val">8px</span></div>
+      <div class="sp-track"><div class="sp-fill" style="width:6.7%"></div></div>
+      <div class="sp-use">Badge padding-y, tag gap</div>
+    </div>
+
+    <div class="sp-row">
+      <div class="sp-meta"><span class="sp-token">--sp-md-sm</span><span class="sp-val">12px</span></div>
+      <div class="sp-track"><div class="sp-fill" style="width:10%"></div></div>
+      <div class="sp-use">Badge padding-x, inline element gap</div>
+    </div>
+
+    <div class="sp-row">
+      <div class="sp-meta"><span class="sp-token">--sp-md</span><span class="sp-val">16px</span></div>
+      <div class="sp-track"><div class="sp-fill" style="width:13.3%"></div></div>
+      <div class="sp-use">Button padding-y, card item gap, input padding</div>
+    </div>
+
+    <div class="sp-row">
+      <div class="sp-meta"><span class="sp-token">--sp-lg</span><span class="sp-val">24px</span></div>
+      <div class="sp-track"><div class="sp-fill" style="width:20%"></div></div>
+      <div class="sp-use">Card padding, list item gap</div>
+    </div>
+
+    <div class="sp-row">
+      <div class="sp-meta"><span class="sp-token">--sp-xl</span><span class="sp-val">32px</span></div>
+      <div class="sp-track"><div class="sp-fill" style="width:26.7%"></div></div>
+      <div class="sp-use">Button padding-x, card-to-card gap</div>
+    </div>
+
+    <div class="sp-row">
+      <div class="sp-meta"><span class="sp-token">--sp-2xl</span><span class="sp-val">40px</span></div>
+      <div class="sp-track"><div class="sp-fill" style="width:33.3%"></div></div>
+      <div class="sp-use">Section sub-header gap</div>
+    </div>
+
+    <div class="sp-row">
+      <div class="sp-meta"><span class="sp-token">--sp-3xl</span><span class="sp-val">48px</span></div>
+      <div class="sp-track"><div class="sp-fill" style="width:40%"></div></div>
+      <div class="sp-use">Hero vertical gap, modal padding</div>
+    </div>
+
+    <div class="sp-row">
+      <div class="sp-meta"><span class="sp-token">--sp-4xl</span><span class="sp-val">64px</span></div>
+      <div class="sp-track"><div class="sp-fill" style="width:53.3%"></div></div>
+      <div class="sp-use">Section-to-content gap</div>
+    </div>
+
+    <div class="sp-row">
+      <div class="sp-meta"><span class="sp-token">--sp-5xl</span><span class="sp-val">80px</span></div>
+      <div class="sp-track"><div class="sp-fill" style="width:66.7%"></div></div>
+      <div class="sp-use">Page vertical margin, feature row gap</div>
+    </div>
+
+    <div class="sp-row">
+      <div class="sp-meta"><span class="sp-token">--sp-6xl</span><span class="sp-val">100px</span></div>
+      <div class="sp-track"><div class="sp-fill" style="width:83.3%"></div></div>
+      <div class="sp-use">Large section separator</div>
+    </div>
+
+    <div class="sp-row">
+      <div class="sp-meta"><span class="sp-token">--sp-7xl</span><span class="sp-val">120px</span></div>
+      <div class="sp-track"><div class="sp-fill" style="width:100%"></div></div>
+      <div class="sp-use">Page horizontal padding, section padding</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 05 · RADIUS ──────────────────────────────────── -->
+<section id="radius" class="s s--light">
+  <div class="s-tag">05 — Border Radius</div>
+  <div class="s-title">Roundness scale.</div>
+
+  <div class="radius-row">
+
+    <div class="radius-item">
+      <div class="radius-shape" style="border-radius:4px;"></div>
+      <div class="radius-meta">
+        <span class="radius-token">--r-sm</span>
+        <span class="radius-val">4px</span>
+        <span class="radius-use">Input fields, icon frames, flat chips</span>
+      </div>
+    </div>
+
+    <div class="radius-item">
+      <div class="radius-shape" style="border-radius:8px;"></div>
+      <div class="radius-meta">
+        <span class="radius-token">--r-md</span>
+        <span class="radius-val">8px</span>
+        <span class="radius-use">Buttons, interactive elements, menus</span>
+      </div>
+    </div>
+
+    <div class="radius-item">
+      <div class="radius-shape" style="border-radius:12px;"></div>
+      <div class="radius-meta">
+        <span class="radius-token">--r-lg</span>
+        <span class="radius-val">12px</span>
+        <span class="radius-use">Cards, modals, panels, drawers</span>
+      </div>
+    </div>
+
+    <div class="radius-item">
+      <div class="radius-shape" style="border-radius:20px;"></div>
+      <div class="radius-meta">
+        <span class="radius-token">--r-xl</span>
+        <span class="radius-val">20px</span>
+        <span class="radius-use">Feature cards, prominent CTAs</span>
+      </div>
+    </div>
+
+    <div class="radius-item">
+      <div class="radius-shape" style="border-radius:9999px;"></div>
+      <div class="radius-meta">
+        <span class="radius-token">--r-full</span>
+        <span class="radius-val">9999px</span>
+        <span class="radius-use">Pills, badges, avatars, toggles</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 06 · LOGO ─────────────────────────────────────── -->
+<section id="logo" class="s s--dark">
+  <div class="s-tag">06 — Logo</div>
+  <div class="s-title" style="color:var(--cream-100);">Identity.</div>
+
+  <div class="logo-grid">
+
+    <div class="logo-variant">
+      <div class="logo-img-wrap">
+        <img class="logo-img" src="Assets/logos/logo-mark.svg" alt="Mark only">
+      </div>
+      <span class="logo-label">01 — Mark</span>
+    </div>
+
+    <div class="logo-variant">
+      <div class="logo-img-wrap">
+        <img class="logo-img" src="Assets/logos/logo-wordmark.svg" alt="Wordmark">
+      </div>
+      <span class="logo-label">02 — Wordmark</span>
+    </div>
+
+    <div class="logo-variant">
+      <div class="logo-img-wrap">
+        <img class="logo-img" src="Assets/logos/logo-stacked.svg" alt="Stacked">
+      </div>
+      <span class="logo-label">03 — Stacked</span>
+    </div>
+
+    <div class="logo-variant">
+      <div class="logo-img-wrap">
+        <img class="logo-img" src="Assets/logos/logo-horizontal.svg" alt="Horizontal">
+      </div>
+      <span class="logo-label">04 — Horizontal</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 07 · ICONS ───────────────────────────────────── -->
+<section id="icons" class="s s--light">
+  <div class="s-tag">07 — Iconography</div>
+  <div class="s-title">Bespoke icon set.</div>
+  <p class="icon-note">Unified SVG set — 24px master grid · 1.5–2px stroke · round caps · square joins. Labels below are provisional; verify order matches Illustrator artboard sequence.</p>
+
+  <div class="icon-grid">
+
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-01.svg" alt="Slow Approvals"></div>
+      <span class="icon-name">Slow Approvals</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-02.svg" alt="Heavy Collateral"></div>
+      <span class="icon-name">Heavy Collateral</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-03.svg" alt="Bars / Stats"></div>
+      <span class="icon-name">Bars / Stats</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-04.svg" alt="Development"></div>
+      <span class="icon-name">Development</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-05.svg" alt="Financial Crisis"></div>
+      <span class="icon-name">Financial Crisis</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-06.svg" alt="Coronavirus"></div>
+      <span class="icon-name">Coronavirus</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-07.svg" alt="Inflation"></div>
+      <span class="icon-name">Inflation</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-08.svg" alt="War"></div>
+      <span class="icon-name">War</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-09.svg" alt="Food"></div>
+      <span class="icon-name">Food</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-10.svg" alt="Animal Food"></div>
+      <span class="icon-name">Animal Food</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-11.svg" alt="Bio Fuels"></div>
+      <span class="icon-name">Bio Fuels</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-12.svg" alt="Industrial Inputs"></div>
+      <span class="icon-name">Industrial Inputs</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-repayment.svg" alt="Repayment Cycle"></div>
+      <span class="icon-name">Repayment<br>Cycle</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-reporting.svg" alt="Reporting"></div>
+      <span class="icon-name">Reporting</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-monitoring.svg" alt="Monitoring"></div>
+      <span class="icon-name">Monitoring</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-verified.svg" alt="Verified"></div>
+      <span class="icon-name">Verified</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-capital.svg" alt="Capital / Yield"></div>
+      <span class="icon-name">Capital /<br>Yield</span>
+    </div>
+    <div class="icon-cell">
+      <div class="icon-wrap"><img class="icon-img" src="Assets/icons/icon-logistics.svg" alt="Trade Logistics"></div>
+      <span class="icon-name">Trade<br>Logistics</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 08 · ART DIRECTION ─────────────────────────── -->
+<section id="art-direction" class="s s--dark">
+  <div class="s-tag">08 — Art Direction</div>
+  <div class="s-title" style="color:var(--cream-100);">Two motions, one system.</div>
+
+  <div class="sub-label" style="color:rgba(237,237,229,0.35); margin-bottom: var(--sp-xl);">Furrow & Flow — Signature Pattern</div>
+  <div class="pattern-demo">
+    <svg class="pattern-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 180" preserveAspectRatio="xMidYMid slice">
+      <rect width="960" height="180" fill="#274c38"/>
+      <defs>
+        <pattern id="demo-tp" x="0" y="0" width="377.3492" height="141.0738" patternUnits="userSpaceOnUse">
+          <polygon fill="#2b4f3a" points="178.61 105.86 277.78 .09 33.02 0 0 35.21 198.77 35.29 132.6 105.86"/>
+          <polygon fill="#2b4f3a" transform="translate(221.9534,70.5864)" points="178.61 105.86 277.78 .09 33.02 0 0 35.21 198.77 35.29 132.6 105.86"/>
+          <polygon fill="#2b4f3a" transform="translate(155.3958,-70.4874)" points="178.61 105.86 277.78 .09 33.02 0 0 35.21 198.77 35.29 132.6 105.86"/>
+          <polygon fill="#2b4f3a" transform="translate(-221.9534,-70.5864)" points="178.61 105.86 277.78 .09 33.02 0 0 35.21 198.77 35.29 132.6 105.86"/>
+          <polygon fill="#2b4f3a" transform="translate(-155.3958,70.4874)" points="178.61 105.86 277.78 .09 33.02 0 0 35.21 198.77 35.29 132.6 105.86"/>
+        </pattern>
+      </defs>
+      <rect width="960" height="180" fill="url(#demo-tp)"/>
+    </svg>
+    <div class="pattern-caption">
+      Derived from the double-chevron mark — rigid at left (capital/grid), flowing toward right (grain/motion). The transition zone is the literal travessia. Used as hero background, section dividers, and slide wipes.
+    </div>
+  </div>
+
+  <div class="hr"></div>
+  <div class="sub-label" style="color:rgba(237,237,229,0.35); margin-bottom: var(--sp-xl);">The Two Motions</div>
+  <div class="two-motions">
+    <div class="motion-col">
+      <div class="motion-label">Grain — organic · flowing · fast</div>
+      <div class="motion-swatch" style="background: var(--gold-400);"></div>
+      <div class="motion-text">Curves, route-arcs, furrow-lines. The physical world of grain, ports, operators. Warm gold secondary palette. Chevrons flowing freely.</div>
+    </div>
+    <div class="motion-crosspoint">
+      <span style="font-family:var(--font-serif); font-size:28px; color:rgba(237,237,229,0.25);">×</span>
+    </div>
+    <div class="motion-col">
+      <div class="motion-label">Capital — engineered · gridded · heavy</div>
+      <div class="motion-swatch" style="background: var(--lime-400);"></div>
+      <div class="motion-text">Hairlines, ledger rules, tabular data. The on-chain world of credit, settlement, ledgers. Forest green palette. Chevrons locked to grid.</div>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+  <div class="sub-label" style="color:rgba(237,237,229,0.35); margin-bottom: var(--sp-xl);">The Voltage Rule</div>
+  <div class="voltage-demo">
+    <p class="voltage-text">
+      Lime (<span style="color:var(--lime-400); font-family:var(--font-mono); font-size:13px;">#8DC63F</span>) is a <span style="color:var(--lime-400); font-weight:600;">single signal</span> — used exactly once per view for the highest-priority action, live status, or key number. Never as a decorative fill. Think of it as voltage: one point of contact per circuit.
+    </p>
+  </div>
+
+  <div class="hr"></div>
+  <div class="sub-label" style="color:rgba(237,237,229,0.35); margin-bottom: var(--sp-xl);">Numbers as Design</div>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-xl);">
+    <div>
+      <div style="font-family:var(--font-serif); font-size:clamp(32px,4vw,52px); font-weight:700; letter-spacing:-2px; color:var(--cream-100); font-variant-numeric:lining-nums tabular-nums; line-height:1;">R$ 4.8B</div>
+      <div style="font-size:11px; opacity:0.3; letter-spacing:1.5px; text-transform:uppercase; margin-top:var(--sp-sm);">Total Market</div>
+    </div>
+    <div>
+      <div style="font-family:var(--font-serif); font-size:clamp(32px,4vw,52px); font-weight:700; letter-spacing:-2px; color:var(--lime-400); font-variant-numeric:lining-nums tabular-nums; line-height:1;">98.6%</div>
+      <div style="font-size:11px; opacity:0.3; letter-spacing:1.5px; text-transform:uppercase; margin-top:var(--sp-sm);">Repayment Rate</div>
+    </div>
+    <div>
+      <div style="font-family:var(--font-serif); font-size:clamp(32px,4vw,52px); font-weight:700; letter-spacing:-2px; color:var(--gold-400); font-variant-numeric:lining-nums tabular-nums; line-height:1;">72h</div>
+      <div style="font-size:11px; opacity:0.3; letter-spacing:1.5px; text-transform:uppercase; margin-top:var(--sp-sm);">Settlement Speed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 09 · PHONES PLACEHOLDER ─────────────────────── -->
+<section id="applications" class="s s--light">
+  <div class="s-tag">09 — In Application</div>
+  <div class="s-title">Brand in the wild.</div>
+  <div class="phones-wrap">
+    <div class="phones-icon">📱</div>
+    <div class="phones-label">Add phone mockups here</div>
+  </div>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────── -->
+<footer>
+  <span class="footer-name">Travessia Credit</span>
+  <div class="footer-info">
+    <span>Brand System v1.0</span>
+    <span>2026 — Confidential</span>
+  </div>
+</footer>
+
+</body>
+</html>
